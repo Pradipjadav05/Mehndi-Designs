@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "667491810949",
+    "project_id": "mahendi-art-4b08e",
+    "storage_bucket": "mahendi-art-4b08e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:667491810949:android:78e2f6e411430bb1c033ec",
+        "android_client_info": {
+          "package_name": "com.example.demo_project"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBDynmA1Z9qsn3YdCGV6uOSoVN2khSRFcM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

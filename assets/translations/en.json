@@ -1,0 +1,20 @@
+{
+  "app": {
+    "name": "Mehndi Designs"
+  },
+  "splash": {
+    "tagline": "Beautiful henna inspiration for every occasion"
+  },
+  "home": {
+    "search_hint": "Search designs, styles, or occasions",
+    "featured": "Featured Designs",
+    "trending": "Trending Designs",
+    "latest": "Latest Designs",
+    "categories": "Categories",
+    "popular": "Popular Designs",
+    "recommended": "Recommended Designs"
+  },
+  "settings": {
+    "title": "Settings"
+  }
+}
