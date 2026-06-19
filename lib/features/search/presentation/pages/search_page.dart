@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/sample/sample_catalog.dart';
 import '../../../../services/service_providers.dart';
 import '../../../../shared/widgets/adaptive_content.dart';
+import '../../../../shared/widgets/banner_ad_widget.dart';
 import '../../../../shared/widgets/empty_state.dart';
 import '../../../details/domain/entities/mehndi_design.dart';
 import '../../../home/presentation/widgets/design_card.dart';
@@ -60,6 +61,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
         child: AdaptiveContent(
           maxWidth: 980,
           child: CustomScrollView(
+
             slivers: [
               SliverToBoxAdapter(
                 child: Padding(
@@ -134,6 +136,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
           ),
         ),
       ),
+      bottomNavigationBar: const BannerAdWidget(),
     );
   }
 }

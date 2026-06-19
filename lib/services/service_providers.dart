@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'ad_service.dart';
 import 'analytics_service.dart';
 import 'firestore_service.dart';
 import 'local_storage_service.dart';
@@ -20,3 +21,8 @@ final analyticsServiceProvider = Provider<AnalyticsService>((ref) {
 final notificationServiceProvider = Provider<NotificationService>((ref) {
   return NotificationService();
 });
+
+final adServiceProvider = Provider<AdService>((ref) {
+  return AdService();
+});
+

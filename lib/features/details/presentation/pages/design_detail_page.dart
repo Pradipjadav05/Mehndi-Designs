@@ -70,33 +70,41 @@ class _DesignDetailContentState extends ConsumerState<_DesignDetailContent> {
   }
 
   Future<void> _download() async {
-    setState(() => _isDownloading = true);
-    try {
-      await ref
-          .read(imageDownloadServiceProvider)
-          .downloadDesign(widget.design);
-      await ref.read(analyticsServiceProvider).logDownload(widget.design.id);
-      if (mounted) {
-        _showMessage('Design saved to your gallery.');
-      }
-    } catch (_) {
-      if (mounted) {
-        _showMessage('Unable to download this design right now.');
-      }
-    } finally {
-      if (mounted) {
-        setState(() => _isDownloading = false);
-      }
-    }
+    ref.read(adServiceProvider).showInterstitialAd(
+      onDismissed: () async {
+        setState(() => _isDownloading = true);
+        try {
+          await ref
+              .read(imageDownloadServiceProvider)
+              .downloadDesign(widget.design);
+          await ref.read(analyticsServiceProvider).logDownload(widget.design.id);
+          if (mounted) {
+            _showMessage('Design saved to your gallery.');
+          }
+        } catch (_) {
+          if (mounted) {
+            _showMessage('Unable to download this design right now.');
+          }
+        } finally {
+          if (mounted) {
+            setState(() => _isDownloading = false);
+          }
+        }
+      },
+    );
   }
 
-  Future<void> _share() {
-    ref.read(analyticsServiceProvider).logShare(widget.design.id);
-    return SharePlus.instance.share(
-      ShareParams(
-        title: widget.design.title,
-        text: '${widget.design.title}\n${widget.design.imageUrl}',
-      ),
+  Future<void> _share() async {
+    ref.read(adServiceProvider).showInterstitialAd(
+      onDismissed: () {
+        ref.read(analyticsServiceProvider).logShare(widget.design.id);
+        SharePlus.instance.share(
+          ShareParams(
+            title: widget.design.title,
+            text: '${widget.design.title}\n${widget.design.imageUrl}',
+          ),
+        );
+      },
     );
   }
 

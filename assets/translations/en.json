@@ -15,6 +15,17 @@
     "recommended": "Recommended Designs"
   },
   "settings": {
-    "title": "Settings"
+    "title": "Settings",
+    "theme": "Theme",
+    "theme_system": "System Default",
+    "theme_light": "Light Mode",
+    "theme_dark": "Dark Mode",
+    "language": "Language",
+    "lang_en": "English",
+    "lang_hi": "हिन्दी (Hindi)",
+    "about": "About",
+    "about_desc": "A premium Mehndi designs application providing high quality design inspirations.",
+    "ads": "Advertisements",
+    "ads_desc": "Support us by viewing ads. Ad removal options coming soon!"
   }
 }

@@ -9,6 +9,7 @@ import '../../features/favorites/presentation/pages/favorites_page.dart';
 import '../../features/home/presentation/pages/home_page.dart';
 import '../../features/notifications/presentation/pages/notifications_page.dart';
 import '../../features/search/presentation/pages/search_page.dart';
+import '../../features/settings/presentation/pages/settings_page.dart';
 import '../../features/splash/presentation/pages/splash_page.dart';
 
 class AppRouter {
@@ -22,6 +23,7 @@ class AppRouter {
   static const downloads = '/downloads';
   static const search = '/search';
   static const notifications = '/notifications';
+  static const settings = '/settings';
 
   static final router = GoRouter(
     initialLocation: splash,
@@ -92,6 +94,13 @@ class AppRouter {
         name: 'notifications',
         pageBuilder: (context, state) {
           return _fadePage(state: state, child: const NotificationsPage());
+        },
+      ),
+      GoRoute(
+        path: settings,
+        name: 'settings',
+        pageBuilder: (context, state) {
+          return _fadePage(state: state, child: const SettingsPage());
         },
       ),
     ],

@@ -12,6 +12,7 @@ class LocalStorageService {
       Hive.openBox<Map>(StorageBoxes.downloads),
       Hive.openBox<String>(StorageBoxes.recentSearches),
       Hive.openBox<Map>(StorageBoxes.designCache),
+      Hive.openBox<String>(StorageBoxes.settings),
     ]);
   }
 

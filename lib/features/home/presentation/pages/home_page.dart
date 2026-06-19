@@ -55,6 +55,11 @@ class HomePage extends ConsumerWidget {
             onPressed: () => context.pushNamed('notifications'),
             icon: const Icon(Icons.notifications_outlined),
           ),
+          IconButton(
+            tooltip: 'Settings',
+            onPressed: () => context.pushNamed('settings'),
+            icon: const Icon(Icons.settings_outlined),
+          ),
         ],
       ),
       body: SafeArea(
@@ -158,10 +163,14 @@ class _SearchBar extends StatelessWidget {
               children: [
                 Icon(Icons.search, color: theme.colorScheme.onSurfaceVariant),
                 const SizedBox(width: 12),
-                Text(
-                  'home.search_hint'.tr(),
-                  style: theme.textTheme.bodyLarge?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
+                Expanded(
+                  child: Text(
+                    'home.search_hint'.tr(),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodyLarge?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
                   ),
                 ),
               ],
