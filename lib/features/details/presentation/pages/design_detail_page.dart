@@ -17,11 +17,13 @@ class DesignDetailPage extends ConsumerWidget {
   const DesignDetailPage({
     required this.designId,
     this.initialDesign,
+    this.heroTag,
     super.key,
   });
 
   final String designId;
   final MehndiDesign? initialDesign;
+  final String? heroTag;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -33,15 +35,16 @@ class DesignDetailPage extends ConsumerWidget {
     return Scaffold(
       body: design == null
           ? const Center(child: CircularProgressIndicator())
-          : _DesignDetailContent(design: design),
+          : _DesignDetailContent(design: design, heroTag: heroTag),
     );
   }
 }
 
 class _DesignDetailContent extends ConsumerStatefulWidget {
-  const _DesignDetailContent({required this.design});
+  const _DesignDetailContent({required this.design, this.heroTag});
 
   final MehndiDesign design;
+  final String? heroTag;
 
   @override
   ConsumerState<_DesignDetailContent> createState() =>
@@ -140,7 +143,7 @@ class _DesignDetailContentState extends ConsumerState<_DesignDetailContent> {
           ],
           flexibleSpace: FlexibleSpaceBar(
             background: Hero(
-              tag: 'design-${widget.design.id}',
+              tag: widget.heroTag ?? 'design-${widget.design.id}',
               child: widget.design.imageUrl.isEmpty
                   ? const DesignImage(imageUrl: '')
                   : PhotoView(
@@ -247,11 +250,14 @@ class _DesignDetailContentState extends ConsumerState<_DesignDetailContent> {
               ),
               itemBuilder: (context, index) {
                 final design = relatedDesigns[index];
+                final heroTag = 'related-${widget.design.id}-${design.id}';
                 return DesignCard(
                   design: design,
+                  heroTag: heroTag,
                   onTap: () => context.pushNamed(
                     'details',
                     pathParameters: {'designId': design.id},
+                    queryParameters: {'heroTag': heroTag},
                     extra: design,
                   ),
                 );

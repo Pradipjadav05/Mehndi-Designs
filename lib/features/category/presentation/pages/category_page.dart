@@ -83,7 +83,10 @@ class _CategoryPageState extends ConsumerState<CategoryPage> {
               else
                 SliverPadding(
                   padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
-                  sliver: _DesignGrid(designs: designs),
+                  sliver: _DesignGrid(
+                    designs: designs,
+                    categoryId: widget.categoryId,
+                  ),
                 ),
               SliverToBoxAdapter(
                 child: AnimatedSwitcher(
@@ -165,9 +168,10 @@ class _CategoryBanner extends StatelessWidget {
 }
 
 class _DesignGrid extends StatelessWidget {
-  const _DesignGrid({required this.designs});
+  const _DesignGrid({required this.designs, required this.categoryId});
 
   final List<MehndiDesign> designs;
+  final String categoryId;
 
   @override
   Widget build(BuildContext context) {
@@ -190,11 +194,14 @@ class _DesignGrid extends StatelessWidget {
           ),
           itemBuilder: (context, index) {
             final design = designs[index];
+            final heroTag = 'category-$categoryId-${design.id}';
             return DesignCard(
               design: design,
+              heroTag: heroTag,
               onTap: () => context.pushNamed(
                 'details',
                 pathParameters: {'designId': design.id},
+                queryParameters: {'heroTag': heroTag},
                 extra: design,
               ),
             );

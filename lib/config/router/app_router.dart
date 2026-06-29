@@ -61,6 +61,7 @@ class AppRouter {
             state: state,
             child: DesignDetailPage(
               designId: state.pathParameters['designId'] ?? '',
+              heroTag: state.uri.queryParameters['heroTag'],
               initialDesign: state.extra is MehndiDesign
                   ? state.extra! as MehndiDesign
                   : null,

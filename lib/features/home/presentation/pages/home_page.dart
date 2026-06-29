@@ -76,7 +76,7 @@ class HomePage extends ConsumerWidget {
               SliverToBoxAdapter(
                 child: FeaturedDesignSlider(
                   designs: featured,
-                  onDesignTap: (design) => _openDesign(context, design),
+                  onDesignTap: (design, heroTag) => _openDesign(context, design, heroTag),
                 ),
               ),
               SliverToBoxAdapter(
@@ -85,7 +85,8 @@ class HomePage extends ConsumerWidget {
               SliverToBoxAdapter(
                 child: HorizontalDesignList(
                   designs: trending,
-                  onDesignTap: (design) => _openDesign(context, design),
+                  heroTagPrefix: 'trending',
+                  onDesignTap: (design, heroTag) => _openDesign(context, design, heroTag),
                 ),
               ),
               SliverToBoxAdapter(
@@ -94,7 +95,8 @@ class HomePage extends ConsumerWidget {
               SliverToBoxAdapter(
                 child: HorizontalDesignList(
                   designs: latest,
-                  onDesignTap: (design) => _openDesign(context, design),
+                  heroTagPrefix: 'latest',
+                  onDesignTap: (design, heroTag) => _openDesign(context, design, heroTag),
                 ),
               ),
               SliverToBoxAdapter(
@@ -108,7 +110,8 @@ class HomePage extends ConsumerWidget {
                 child: HorizontalDesignList(
                   designs: latest,
                   compact: false,
-                  onDesignTap: (design) => _openDesign(context, design),
+                  heroTagPrefix: 'popular',
+                  onDesignTap: (design, heroTag) => _openDesign(context, design, heroTag),
                 ),
               ),
               SliverToBoxAdapter(
@@ -118,7 +121,7 @@ class HomePage extends ConsumerWidget {
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
                 sliver: _ResponsiveDesignGrid(
                   designs: recommendedDesigns(),
-                  onDesignTap: (design) => _openDesign(context, design),
+                  onDesignTap: (design, heroTag) => _openDesign(context, design, heroTag),
                 ),
               ),
             ],
@@ -128,10 +131,11 @@ class HomePage extends ConsumerWidget {
     );
   }
 
-  void _openDesign(BuildContext context, MehndiDesign design) {
+  void _openDesign(BuildContext context, MehndiDesign design, String heroTag) {
     context.pushNamed(
       'details',
       pathParameters: {'designId': design.id},
+      queryParameters: {'heroTag': heroTag},
       extra: design,
     );
   }
@@ -233,7 +237,7 @@ class _ResponsiveDesignGrid extends StatelessWidget {
   });
 
   final List<MehndiDesign> designs;
-  final ValueChanged<MehndiDesign> onDesignTap;
+  final void Function(MehndiDesign design, String heroTag) onDesignTap;
 
   @override
   Widget build(BuildContext context) {
@@ -255,9 +259,12 @@ class _ResponsiveDesignGrid extends StatelessWidget {
             childAspectRatio: 0.72,
           ),
           itemBuilder: (context, index) {
+            final design = designs[index];
+            final heroTag = 'recommended-${design.id}';
             return DesignCard(
-              design: designs[index],
-              onTap: () => onDesignTap(designs[index]),
+              design: design,
+              heroTag: heroTag,
+              onTap: () => onDesignTap(design, heroTag),
             );
           },
         );

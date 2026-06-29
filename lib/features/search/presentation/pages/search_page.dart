@@ -119,13 +119,14 @@ class _SearchPageState extends ConsumerState<SearchPage> {
                   sliver: _SearchResultGrid(
                     query: query,
                     results: results,
-                    onTap: (design) {
+                    onTap: (design, heroTag) {
                       ref
                           .read(analyticsServiceProvider)
                           .logSearchResultTap(design.id, query);
                       context.pushNamed(
                         'details',
                         pathParameters: {'designId': design.id},
+                        queryParameters: {'heroTag': heroTag},
                         extra: design,
                       );
                     },
@@ -229,7 +230,7 @@ class _SearchResultGrid extends StatelessWidget {
 
   final String query;
   final List<MehndiDesign> results;
-  final ValueChanged<MehndiDesign> onTap;
+  final void Function(MehndiDesign design, String heroTag) onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -252,7 +253,12 @@ class _SearchResultGrid extends StatelessWidget {
           ),
           itemBuilder: (context, index) {
             final design = results[index];
-            return DesignCard(design: design, onTap: () => onTap(design));
+            final heroTag = 'search-${design.id}';
+            return DesignCard(
+              design: design,
+              heroTag: heroTag,
+              onTap: () => onTap(design, heroTag),
+            );
           },
         );
       },

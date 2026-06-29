@@ -11,7 +11,7 @@ class FeaturedDesignSlider extends StatelessWidget {
   });
 
   final List<MehndiDesign> designs;
-  final ValueChanged<MehndiDesign>? onDesignTap;
+  final void Function(MehndiDesign design, String heroTag)? onDesignTap;
 
   @override
   Widget build(BuildContext context) {
@@ -26,6 +26,7 @@ class FeaturedDesignSlider extends StatelessWidget {
         itemCount: designs.length,
         itemBuilder: (context, index) {
           final design = designs[index];
+          final heroTag = 'featured-${design.id}';
           return Padding(
             padding: EdgeInsets.only(
               left: index == 0 ? 16 : 6,
@@ -33,7 +34,8 @@ class FeaturedDesignSlider extends StatelessWidget {
             ),
             child: _FeaturedDesignCard(
               design: design,
-              onTap: () => onDesignTap?.call(design),
+              heroTag: heroTag,
+              onTap: () => onDesignTap?.call(design, heroTag),
             ),
           );
         },
@@ -43,9 +45,14 @@ class FeaturedDesignSlider extends StatelessWidget {
 }
 
 class _FeaturedDesignCard extends StatelessWidget {
-  const _FeaturedDesignCard({required this.design, required this.onTap});
+  const _FeaturedDesignCard({
+    required this.design,
+    required this.heroTag,
+    required this.onTap,
+  });
 
   final MehndiDesign design;
+  final String heroTag;
   final VoidCallback onTap;
 
   @override
@@ -61,7 +68,7 @@ class _FeaturedDesignCard extends StatelessWidget {
           fit: StackFit.expand,
           children: [
             Hero(
-              tag: 'design-${design.id}',
+              tag: heroTag,
               child: DesignImage(
                 imageUrl: design.imageUrl,
                 borderRadius: BorderRadius.zero,

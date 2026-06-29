@@ -8,12 +8,14 @@ class DesignCard extends StatelessWidget {
     required this.design,
     this.compact = false,
     this.onTap,
+    this.heroTag,
     super.key,
   });
 
   final MehndiDesign design;
   final bool compact;
   final VoidCallback? onTap;
+  final String? heroTag;
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +34,7 @@ class DesignCard extends StatelessWidget {
           children: [
             Expanded(
               child: Hero(
-                tag: 'design-${design.id}',
+                tag: heroTag ?? 'design-${design.id}',
                 child: DesignImage(imageUrl: design.imageUrl),
               ),
             ),

@@ -8,12 +8,14 @@ class HorizontalDesignList extends StatelessWidget {
     required this.designs,
     this.compact = true,
     this.onDesignTap,
+    this.heroTagPrefix,
     super.key,
   });
 
   final List<MehndiDesign> designs;
   final bool compact;
-  final ValueChanged<MehndiDesign>? onDesignTap;
+  final void Function(MehndiDesign design, String heroTag)? onDesignTap;
+  final String? heroTagPrefix;
 
   @override
   Widget build(BuildContext context) {
@@ -29,12 +31,16 @@ class HorizontalDesignList extends StatelessWidget {
         itemCount: designs.length,
         separatorBuilder: (context, index) => const SizedBox(width: 12),
         itemBuilder: (context, index) {
+          final design = designs[index];
+          final tagPrefix = heroTagPrefix ?? 'design';
+          final heroTag = '$tagPrefix-${design.id}';
           return SizedBox(
             width: compact ? 142 : 164,
             child: DesignCard(
-              design: designs[index],
+              design: design,
               compact: compact,
-              onTap: () => onDesignTap?.call(designs[index]),
+              heroTag: heroTag,
+              onTap: () => onDesignTap?.call(design, heroTag),
             ),
           );
         },
